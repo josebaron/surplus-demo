@@ -1,6 +1,6 @@
 import streamlit as st
 
-st.set_page_config(page_title="E&S Compliance", layout="wide")
+st.set_page_config(page_title="Surplus Compliance", layout="wide")
 st.title("🛡️ E&S Surplus Lines Compliance")
 st.markdown("**Instant 50-State Compliance Check**")
 
@@ -10,22 +10,24 @@ if st.sidebar.button("🌴 Florida - No Declinations"):
 if st.sidebar.button("💼 ECP Example"):
     st.session_state.state = "NY"
 
-state = st.selectbox("Risk State", ["FL","NY","TX","CA","IL","GA","NC","SC","LA","MS","VA","WI"] + list("ABCDEFGHIJKLMNOPQRSTUVWXYZ".replace("FNYTXCAGILNSCSCLMVW","")), index=0)
+state = st.selectbox("Select Risk State", ["AL","AK","AZ","AR","CA","CO","CT","DE","FL","GA","HI","ID","IL","IN","IA","KS","KY","LA","ME","MD","MA","MI","MN","MS","MO","MT","NE","NV","NH","NJ","NM","NY","NC","ND","OH","OK","OR","PA","RI","SC","SD","TN","TX","UT","VT","VA","WA","WV","WI","WY"], index=8)
 is_ecp = st.checkbox("Is this an Exempt Commercial Purchaser (ECP)?", value=False)
 decl_count = st.slider("Number of Declinations Received", 0, 10, 0)
 
 if st.button("Check Compliance", type="primary"):
-    if state == "FL" or is_ecp:
-        st.success("✅ COMPLIANT - Ready for Placement")
-        if state == "FL":
-            st.info("**Required Florida Disclosure:** Additionally, surplus lines insurers’ policy rates and forms are not approved by any Florida regulatory agency.")
-            st.info("**Notes:** No diligent effort required per HB 1549")
-        else:
-            st.info("**Notes:** No declinations needed under NRRA for ECP")
+    if is_ecp:
+        st.success("✅ COMPLIANT - ECP Exemption")
+        st.info("No declinations needed under NRRA")
+    elif state == "FL" or state in ["LA","MS","VA","WI"]:
+        st.success("✅ COMPLIANT - No Declinations Required")
+        st.info("**Required Disclosure:** Standard surplus lines disclosure required.")
+        st.info("**State Note:** No diligent effort required in this state")
     else:
         if decl_count >= 3:
             st.success(f"✅ COMPLIANT ({decl_count}/3 declinations)")
+            st.info("**Required Disclosure:** Standard surplus lines disclosure required.")
         else:
             st.error(f"⏳ Need {3 - decl_count} more declinations")
+            st.info("**State Note:** 3 declinations typically required")
 
-st.caption("Professional demo version - Built for MGAs & Wholesalers | April 2026")
+st.caption("Professional demo for MGAs & Wholesalers • April 2026")
